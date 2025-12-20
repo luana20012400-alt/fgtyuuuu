@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema com IA</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* Headline */
+.headline {
+  font-size: 28px;
+  font-weight: bold;
+  line-height: 1.3;
+}
+
+.green {
+  color: #00ff66;
+}
+
+.subheadline {
+  font-size: 17px;
+  opacity: 0.85;
+  margin: 15px 0 25px;
+}
+
+/* Video */
+.video-box {
+  position: relative;
+  background: #111;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+video {
+  width: 100%;
+  display: block;
+}
+
+/* Barra progresso */
+.progress {
+  height: 6px;
+  background: #222;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: #00ff66;
+}
+
+/* Botão */
+.buy-btn {
+  display: none;
+  margin: 30px auto;
+  background: #00ff66;
+  color: #000;
+  padding: 18px 30px;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  text-decoration: none;
+  max-width: 320px;
+}
+
+/* Botão fixo mobile */
+.buy-fixed {
+  display: none;
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #00ff66;
+  color: #000;
+  padding: 16px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  text-decoration: none;
+  z-index: 999;
+}
+
+/* Detalhes */
+.details {
+  font-size: 14px;
+  opacity: 0.75;
+  margin-top: 20px;
+}
+
+@media(max-width:600px) {
+  .headline { font-size: 22px; }
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<div class="container">
+
+  <div class="headline">
+    O sistema com IA que me faz vender
+    <span class="green">TODOS OS DIAS</span> no automático e pode te gerar
+    <span class="green">100$ POR DIA</span> ainda essa semana 
+  </div>
+
+  <div class="subheadline">
+    Toque no vídeo abaixo para iniciar.
+  </div>
+
+  <div class="video-box">
+    <video id="vslVideo" playsinline controls>
+      <source src="vídeo.mp4" type="vídeo/mp4">
+    </video>
+    <div class="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </div>
+
+  <!-- Botão normal -->
+  <a id="buyButton" class="buy-btn"
+     href="https://go.hotmart.com/G103299364P?ap=5a23"
+     target="_blank">
+     QUERO TER ACESSO AGORA
+  </a>
+
+  <div class="details">
+   Detalhe: Mesmo que esteja começando do zero, sem aparecer, e sem investir
+  </div>
+
+</div>
+
+<!-- Botão fixo -->
+<a id="buyFixed"
+   class="buy-fixed"
+   href="https://go.hotmart.com/G103299364P?ap=5a23"
+   target="_blank">
+   ACESSAR AGORA
+</a>
+
+<script>
+const video = document.getElementById("vslVideo");
+const btn = document.getElementById("buyButton");
+const btnFixed = document.getElementById("buyFixed");
+const bar = document.getElementById("progressBar");
+let shown = false;
+
+video.addEventListener("timeupdate", () => {
+  const percent = (video.currentTime / video.duration) * 100;
+  bar.style.width = percent + "%";
+
+  if (!shown && video.currentTime >= video.duration / 2) {
+    btn.style.display = "block";
+    btnFixed.style.display = "block";
+    shown = true;
+  }
+});
+</script>
+
+</body>
+</html>
